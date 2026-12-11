@@ -1,0 +1,33 @@
+/* Поля, выпадающие списки, панель фильтров, чекбоксы, радио-кнопки */
+input:not([type=checkbox]):not([type=radio]),select,textarea{padding:9px 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-medium);background-color:var(--color-surface);transition:border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease),background-color var(--t-base) var(--ease)}
+input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled){border-color:var(--color-accent)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--color-focus);outline:3px solid var(--color-focus);outline-offset:1px;box-shadow:0 0 0 5px rgba(var(--color-accent-rgb),.25)}
+input:active:not(:disabled),select:active:not(:disabled){background-color:var(--color-accent-soft)}
+input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed;background-color:var(--color-surface-secondary)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--color-danger)}
+select{appearance:none;padding-right:36px;cursor:pointer;background-image:var(--icon-chevron);background-repeat:no-repeat;background-position:right 12px center}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:1rem}
+input:not([type=checkbox]):not([type=radio]),select{min-height:var(--tap)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--spacing-content);align-items:end;padding:var(--spacing-content);margin-bottom:var(--spacing-content);background:var(--color-background);border:1px solid var(--color-border);border-radius:var(--radius-medium)}
+.filters>.f-item:first-child,.filters>.f-group,.filters>.btn{grid-column:1/-1}
+.f-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f-item select,.f-item input,.f-item .btn{width:100%}
+.f-item label,.f-title{font-size:var(--fs-1);font-weight:700;color:var(--color-text-secondary)}
+.f-group{display:flex;flex-wrap:wrap;gap:4px var(--sp-3);align-items:center;min-height:38px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.opt{position:relative;display:inline-flex}
+.opt label{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:4px 8px 4px 2px;cursor:pointer;user-select:none;transition:color var(--t-base)}
+.opt label::before{content:'';width:18px;height:18px;flex:none;border:2px solid var(--color-border-strong);background:var(--color-surface);transition:background-color var(--t-base) var(--ease),border-color var(--t-base) var(--ease),transform var(--t-fast) var(--ease)}
+input[type=checkbox]+label::before{border-radius:5px}
+input[type=radio]+label::before{border-radius:50%}
+.opt label::after{content:'';position:absolute;opacity:0;transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
+input[type=checkbox]+label::after{left:8px;top:7px;width:5px;height:10px;border:solid var(--color-on-accent);border-width:0 2px 2px 0;transform:rotate(45deg) scale(.5)}
+input[type=radio]+label::after{left:7px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:var(--color-on-accent);transform:scale(.4)}
+input:checked+label::before{background:var(--color-accent);border-color:var(--color-accent)}
+input:checked+label::after{opacity:1}
+input[type=checkbox]:checked+label::after{transform:rotate(45deg) scale(1)}
+input[type=radio]:checked+label::after{transform:scale(1)}
+.opt label:hover::before{border-color:var(--color-accent)}
+.opt label:active::before{transform:scale(.85)}
+input:focus-visible+label::before{outline:3px solid var(--color-focus);outline-offset:2px}
+input:disabled+label{opacity:.45;cursor:not-allowed}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Payroll — веб-приложение для расчёта заработной платы: сотрудники, начисления, бонусы, удержания, платёжные ведомости и отчёты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%234f46e5%27/%3E%3C/svg%3E">
+<title>Payroll — расчёт заработной платы</title>
+<!-- Тема применяется синхронно, ДО подключения стилей и построения body: без вспышки белого экрана.
+     Это единственное место с проверкой HEX и установкой переменных акцента; js/theme.js использует эти функции. -->
+<script>
+(function () {
+  var root = document.documentElement;
+  var THEMES = ['light', 'dark', 'corporate'];
+  var KEYS = { theme: 'payroll-theme', accent: 'payroll-accent' };
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+  function normalizeHex(v) {
+    var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(v == null ? '' : v).trim());
+    if (!m) return null;
+    var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+    return '#' + h.toUpperCase();
+  }
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [n >> 16, (n >> 8) & 255, n & 255];
+  }
+  function luminance(rgb) {
+    var c = rgb.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) {
+    var x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  // подбирает оттенок акцента, читаемый как текст на заданном фоне (контраст не ниже 4.5)
+  function readable(rgb, background, target) {
+    var out = rgb, i = 0;
+    while (contrast(out, background) < 4.5 && i < 20) {
+      i++;
+      out = rgb.map(function (x) { return Math.round(x + (target - x) * i / 20); });
+    }
+    return 'rgb(' + out.join(', ') + ')';
+  }
+  function applyAccent(value) {
+    var hex = normalizeHex(value), s = root.style;
+    if (!hex) {
+      ['--color-accent', '--color-accent-rgb', '--color-on-accent', '--accent-on-light', '--accent-on-dark']
+        .forEach(function (p) { s.removeProperty(p); });
+      return null;
+    }
+    var rgb = hexToRgb(hex), white = [255, 255, 255], black = [0, 0, 0];
+    s.setProperty('--color-accent', hex);
+    s.setProperty('--color-accent-rgb', rgb.join(', '));
+    s.setProperty('--color-on-accent', contrast(rgb, white) >= contrast(rgb, black) ? '#FFFFFF' : '#000000');
+    s.setProperty('--accent-on-light', readable(rgb, [220, 228, 245], 0));
+    s.setProperty('--accent-on-dark', readable(rgb, [48, 52, 76], 255));
+    return hex;
+  }
+
+  var saved = read(KEYS.theme);
+  var mode = THEMES.indexOf(saved) >= 0 ? saved : 'auto';
+  root.dataset.theme = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+  var accent = applyAccent(read(KEYS.accent));
+
+  window.PayrollTheme = { THEMES: THEMES, KEYS: KEYS, media: media, mode: mode, accent: accent,
+    normalizeHex: normalizeHex, hexToRgb: hexToRgb, applyAccent: applyAccent };
+})();
+</script>
+<!-- фон окна, пока грузятся внешние стили и шрифты (значения = --color-background из variables.css) -->
+<style media="screen">html[data-theme="light"]{background:#f4f5fa;color-scheme:light}html[data-theme="dark"]{background:#0f111a;color-scheme:dark}html[data-theme="corporate"]{background:#eaf0f8;color-scheme:light}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/tables.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/interactive.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному контенту</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Боковая панель">
+    <header class="brand"><span class="logo" aria-hidden="true"><i data-lucide="wallet"></i></span><strong>Payroll</strong></header>
+    <nav id="nav" aria-label="Основная навигация"></nav>
+    <footer class="side-foot"><address id="org"></address></footer>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <h1 id="title">Главная</h1>
+      <form class="search" id="searchForm" role="search">
+        <label class="sr-only" for="gsearch">Поиск сотрудника</label>
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="gsearch" type="search" placeholder="Найти сотрудника…">
+      </form>
+      <label class="sr-only" for="period">Расчётный месяц</label>
+      <select id="period"></select>
+      <div class="theme-switch" id="themeSwitch">
+        <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" aria-label="Тема оформления" disabled><span class="theme-ico" id="themeIcon" aria-hidden="true"></span><span class="theme-name" id="themeName">Тема</span></button>
+        <ul class="theme-menu" id="themeMenu" role="menu" aria-label="Тема оформления" hidden></ul>
+      </div>
+      <button class="icon-btn bell" id="bell" type="button" aria-label="Уведомления"><i data-lucide="bell" aria-hidden="true"></i><span id="bellCount" class="dot"></span></button>
+      <section class="user" aria-label="Пользователь">
+        <span class="avatar" role="img" aria-label="Аватар: Анна Смирнова">АС</span>
+        <p><strong>Анна Смирнова</strong><small>HR-директор</small></p>
+      </section>
+    </header>
+    <main id="main-content" tabindex="-1"></main>
+  </div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

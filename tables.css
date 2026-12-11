@@ -1,0 +1,31 @@
+/* Таблицы: mobile = карточки (data-label + ::before), tablet+ = таблица с липкой первой колонкой */
+.table-wrap{overflow-x:auto;max-width:100%}
+.payroll-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.payroll-table,.payroll-table caption,.payroll-table tbody,.payroll-table tfoot,.payroll-table tr,.payroll-table td,.payroll-table th{display:block;width:100%}
+.payroll-table tr{margin-bottom:var(--sp-3);padding:var(--spacing-card);border:1px solid var(--color-border);border-radius:var(--radius-large);background:var(--color-surface)}
+.payroll-table :is(td,th)[data-label]{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--color-border);text-align:right;white-space:normal;overflow-wrap:anywhere}
+.payroll-table :is(td,th)[data-label]::before{content:attr(data-label);flex:none;font-weight:600;color:var(--color-text-secondary);text-align:left;font-size:var(--fs-1)}
+.payroll-table td.actions{justify-content:flex-end;flex-wrap:wrap}
+.payroll-table td.empty{display:block;text-align:center;border:0}
+.payroll-table tfoot tr{background:var(--color-surface-secondary)}
+@media (min-width:768px),print{
+  .payroll-table{display:table;width:100%}
+  .payroll-table caption{display:table-caption;width:auto}
+  .payroll-table thead{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:table-header-group}
+  .payroll-table tbody{display:table-row-group;width:auto}.payroll-table tfoot{display:table-footer-group;width:auto}
+  .payroll-table tr{display:table-row;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none}
+  .payroll-table tbody tr{background:var(--color-surface)}.payroll-table tbody tr:nth-child(even){background:var(--color-row-stripe)}.payroll-table tbody tr:hover{background:var(--color-row-hover)}
+  .payroll-table tfoot tr{background:none}
+  .payroll-table :is(td,th){display:table-cell;width:auto;padding:11px 12px;border-bottom:1px solid var(--color-border);text-align:left;white-space:nowrap}
+  .payroll-table :is(td,th).num{text-align:right}
+  .payroll-table :is(td,th)[data-label]{display:table-cell;border-bottom:1px solid var(--color-border);text-align:left}
+  .payroll-table :is(td,th).num[data-label]{text-align:right}
+  .payroll-table :is(td,th)[data-label]::before{content:none}
+  .payroll-table td.actions{white-space:nowrap}
+  .payroll-table td.empty{text-align:center}
+}
+@media (min-width:768px){
+  .payroll-table thead th:first-child,.payroll-table tbody th[scope=row]{position:sticky;left:0;z-index:1;background:inherit}
+  .payroll-table thead th:first-child{background:var(--color-background)}
+  .payroll-table tbody th[scope=row]{box-shadow:1px 0 0 var(--color-border)}
+}

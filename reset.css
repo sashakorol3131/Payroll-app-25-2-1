@@ -1,0 +1,12 @@
+html{box-sizing:border-box;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body,h1,h2,h3,h4,p,figure,dl,dd,ul,ol,address,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+address{font-style:normal}
+img,svg,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+table{border-collapse:collapse;border-spacing:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;border-radius:var(--radius-small)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

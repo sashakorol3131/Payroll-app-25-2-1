@@ -1,0 +1,40 @@
+/* Брейкпоинты (только min-width): Mobile <768 = база, Tablet >=768, Desktop >=1024, Wide >=1280/1440 */
+@media (min-width:768px){
+  .grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"stats stats" "chart chart" "struct upcoming" "feed feed"}
+  .form-grid,.info-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters{display:flex;flex-wrap:wrap;align-items:flex-end}
+  .f-item{min-width:150px;flex:0 1 200px}.filters>.f-item:first-child{flex:1 1 240px}
+  .f-item select,.f-item input,.f-item .btn{width:100%}
+  .form-actions .btn,.toolbar>.btn{flex:0 0 auto}
+}
+@media (min-width:1024px){
+  .grid.charts,.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"stats stats stats stats stats stats" "chart chart chart chart struct struct" "feed feed feed upcoming upcoming upcoming"}
+  .info-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1280px){.grid.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Тач: на устройствах без hover отключаем hover-оформление; :active остаётся */
+@media (hover:none){
+  .btn:hover:not(:disabled){background:var(--color-surface)}
+  .btn.primary:hover:not(:disabled){background:var(--color-accent)}
+  .btn.danger:hover:not(:disabled){background:var(--color-danger)}
+  .icon-btn:hover:not(:disabled){background:transparent;color:var(--color-text-secondary)}
+  .bell:hover:not(:disabled){background:var(--color-surface)}
+  #nav a:hover{background:transparent}#nav a[aria-current=page]:hover{background:var(--color-nav-active)}
+  .th-btn:hover{color:inherit}.th-btn:hover .arrow{opacity:.45}th.sorted .th-btn:hover .arrow{opacity:1}
+  tbody tr:hover{background:var(--color-surface)}tbody tr:nth-child(even):hover{background:var(--color-row-stripe)}
+  .item-card:hover{transform:none;box-shadow:var(--shadow-card);border-color:var(--color-border)}
+  .link-btn:hover{color:var(--color-text-primary);text-decoration:none}
+  .feed-item:hover{background:none}
+  .opt label:hover::before{border-color:var(--color-border-strong)}input:checked+label:hover::before{border-color:var(--color-accent)}
+  input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled){border-color:var(--color-border-strong)}
+}
+@media print{
+  body{background:var(--color-surface)}.app,.toasts,.no-print,.dlg-head button,.scrim{display:none!important}
+  dialog.modal[open]{position:static;display:block;width:100%;max-height:none;margin:0;border-radius:0;box-shadow:none;animation:none}
+  dialog.modal::backdrop{display:none}
+  .dlg-body{max-height:none;overflow:visible}.print-title{display:block;font-size:var(--fs-4);font-weight:800}
+  th,td{padding:6px 8px;border-bottom:1px solid var(--color-border-strong)}
+}
+@media (prefers-reduced-motion:reduce){.sidebar,.scrim,.burger span{transition:none}}

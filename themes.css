@@ -1,0 +1,58 @@
+/* Переключатель темы в шапке, блок «Внешний вид», плавная смена темы. Только переменные. */
+.theme-switch{flex:none}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-width:var(--tap);min-height:var(--tap);padding:0 10px;border:1px solid var(--color-border);border-radius:var(--radius-medium);background:var(--color-surface);font-weight:600;font-size:var(--fs-1);transition:background-color var(--t-base) var(--ease),border-color var(--t-base) var(--ease),color var(--t-base) var(--ease),transform var(--t-fast) var(--ease)}
+.theme-btn:hover:not(:disabled){background:var(--color-surface-secondary);border-color:var(--color-accent)}
+.theme-btn:active:not(:disabled){transform:scale(.95);background:var(--color-accent-soft)}
+.theme-btn:disabled{opacity:.45;cursor:not-allowed}
+.theme-ico{display:grid;place-items:center;color:var(--color-accent-strong)}
+.theme-ico svg,.theme-menu svg{width:18px;height:18px;flex:none}
+.theme-name{display:none;white-space:nowrap}
+/* mobile: меню позиционируется от шапки, чтобы не выходить за левый край */
+.theme-menu{position:absolute;z-index:50;top:60px;right:var(--spacing-layout);width:min(290px,calc(100vw - 32px));margin:0;padding:6px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-medium);box-shadow:var(--shadow-dropdown)}
+.theme-menu[hidden]{display:none}
+.theme-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--tap);padding:6px 10px;border:0;border-radius:var(--radius-small);background:transparent;text-align:left;font-weight:600}
+.theme-menu button:hover:not(:disabled){background:var(--color-surface-secondary)}
+.theme-menu button:active:not(:disabled){background:var(--color-row-active)}
+.theme-menu button:disabled{opacity:.45;cursor:not-allowed}
+.theme-menu button[aria-checked=true]{background:var(--color-accent-soft);color:var(--color-accent-strong)}
+.theme-menu button[aria-checked=true]::after{content:'✓';margin-left:auto;font-weight:800}
+@media (min-width:768px){
+  .theme-switch{position:relative;margin-left:auto}
+  .theme-menu{top:calc(100% + 6px);right:0}
+}
+@media (min-width:1280px){.theme-name{display:inline}}
+@media (min-width:768px) and (max-width:1023px){.theme-name{display:inline}}
+
+/* Настройки → Внешний вид */
+.appearance{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-section);align-content:start}
+.appearance h2,.appearance h3{margin:0}
+.appearance h3{font-size:var(--fs-3);margin-bottom:var(--sp-2)}
+.appearance fieldset{border:0;margin:0;padding:0;min-width:0}
+.appearance legend{display:block;padding:0;margin-bottom:var(--sp-2);font-size:var(--fs-3);font-weight:700}
+.mode-list{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+.accent-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2)}
+.accent-row input[type=color]{width:64px;height:var(--tap);min-height:var(--tap);padding:4px;cursor:pointer}
+.accent-row .field:has(#ap-hex){flex:1 1 110px;max-width:160px}
+.accent-row input[type=text]{width:100%;min-width:0}
+.accent-info{margin-top:var(--sp-2);overflow-wrap:anywhere}
+.accent-info code{font-weight:700;color:var(--color-text-primary)}
+.preview{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--spacing-content);background:var(--color-background);border:1px solid var(--color-border-strong);border-radius:var(--radius-large)}
+.preview-card{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--spacing-content);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-medium);box-shadow:var(--shadow-card)}
+.preview-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.preview-bar{height:8px;border-radius:var(--radius-pill);background:rgba(var(--color-accent-rgb),.2);overflow:hidden}
+.preview-bar::before{content:'';display:block;width:65%;height:100%;background:var(--color-accent)}
+@media (min-width:768px){
+  .appearance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .appearance>h2,.appearance>.preview-wrap,.appearance>.form-actions{grid-column:1/-1}
+}
+@media (min-width:1280px){
+  .appearance{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .appearance>.preview-wrap{grid-column:auto}
+}
+
+/* Плавная смена темы: класс висит только на время переключения, анимируются лишь цвета, границы и тени */
+@media (prefers-reduced-motion:no-preference){
+  html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{
+    transition:background-color var(--t-theme) ease,color var(--t-theme) ease,border-color var(--t-theme) ease,box-shadow var(--t-theme) ease,fill var(--t-theme) ease,stroke var(--t-theme) ease!important;
+  }
+}
